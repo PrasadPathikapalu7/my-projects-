@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Forecast App</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #6dd5fa, #2980b9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 350px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .app-title {
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .search-box input {
+      width: 70%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px 0 0 8px;
+      outline: none;
+    }
+
+    .search-box button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 0 8px 8px 0;
+      cursor: pointer;
+    }
+
+    .search-box button:hover {
+      background-color: #198edb;
+    }
+
+    .weather-box {
+      display: none;
+    }
+
+    .weather-box img {
+      width: 100px;
+      margin: 10px 0;
+    }
+
+    .details {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .details div {
+      flex: 1;
+    }
+
+    .details p {
+      font-size: 14px;
+      color: #f1f1f1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2 class="app-title">🌤️ Weather Forecast</h2>
+
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Enter city name..." />
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <div class="weather-box" id="weatherBox">
+      <h3 id="cityName"></h3>
+      <img id="weatherIcon" src="" alt="" />
+      <p id="temperature"></p>
+      <p id="description"></p>
+
+      <div class="details">
+        <div>
+          <p>Humidity</p>
+          <h4 id="humidity"></h4>
+        </div>
+        <div>
+          <p>Wind Speed</p>
+          <h4 id="wind"></h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const apiKey = "YOUR_API_KEY"; // 🔑 Replace with your OpenWeatherMap API key
+    const searchBtn = document.getElementById("searchBtn");
+    const cityInput = document.getElementById("cityInput");
+
+    searchBtn.addEventListener("click", () => {
+      const city = cityInput.value.trim();
+      if (city === " india") {
+        alert("Please enter a city name");
+        return;
+      }
+      getWeather(city);
+    });
+
+    async function getWeather(city) {
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.cod === "404") {
+          alert("City not found!");
+          return;
+        }
+
+        // Show weather info
+        document.getElementById("weatherBox").style.display = "block";
+        document.getElementById("cityName").textContent = `${data.name}, ${data.sys.country}`;
+        document.getElementById("temperature").textContent = `${Math.round(data.main.temp)}°C`;
+        document.getElementById("description").textContent = data.weather[0].description;
+        document.getElementById("humidity").textContent = `${data.main.humidity}%`;
+        document.getElementById("wind").textContent = `${data.wind.speed} km/h`;
+        document.getElementById("weatherIcon").src = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+      } catch (error) {
+        alert("Error fetching weather data");
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>

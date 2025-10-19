@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase - Simple E-commerce</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .navbar {
+      background-color: #0d6efd;
+    }
+    .navbar-brand, .nav-link {
+      color: white !important;
+    }
+    .product-card {
+      transition: 0.3s;
+    }
+    .product-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    footer {
+      background-color: #f8f9fa;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">ShopEase</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Carousel -->
+  <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="https://source.unsplash.com/1200x400/?shopping,fashion" class="d-block w-100" alt="Shop banner">
+      </div>
+      <div class="carousel-item">
+        <img src="https://source.unsplash.com/1200x400/?electronics,gadgets" class="d-block w-100" alt="Electronics banner">
+      </div>
+      <div class="carousel-item">
+        <img src="https://source.unsplash.com/1200x400/?clothing,style" class="d-block w-100" alt="Clothing banner">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <!-- Product Section -->
+  <div class="container my-5">
+    <h2 class="text-center mb-4">Our Products</h2>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card product-card">
+          <img src="https://source.unsplash.com/300x200/?headphones" class="card-img-top" alt="Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title">Wireless Headphones</h5>
+            <p class="card-text">₹2499</p>
+            <button class="btn btn-primary addCartBtn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card product-card">
+          <img src="https://source.unsplash.com/300x200/?smartwatch" class="card-img-top" alt="Smartwatch">
+          <div class="card-body text-center">
+            <h5 class="card-title">Smart Watch</h5>
+            <p class="card-text">₹3999</p>
+            <button class="btn btn-primary addCartBtn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card product-card">
+          <img src="https://source.unsplash.com/300x200/?shoes" class="card-img-top" alt="Shoes">
+          <div class="card-body text-center">
+            <h5 class="card-title">Running Shoes</h5>
+            <p class="card-text">₹1999</p>
+            <button class="btn btn-primary addCartBtn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card product-card">
+          <img src="https://source.unsplash.com/300x200/?camera" class="card-img-top" alt="Camera">
+          <div class="card-body text-center">
+            <h5 class="card-title">Digital Camera</h5>
+            <p class="card-text">₹14999</p>
+            <button class="btn btn-primary addCartBtn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 ShopEase. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Simple JS to simulate cart
+    const buttons = document.querySelectorAll('.addCartBtn');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        alert('Item added to cart!');
+      });
+    });
+  </script>
+
+</body>
+</html>
