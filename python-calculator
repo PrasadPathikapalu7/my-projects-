@@ -1,0 +1,32 @@
+def calculator(op, a, b):
+    """
+    Simple Python calculator.
+    op: str - one of '+', '-', '*', '/'
+    a, b: float or int
+    Returns result or raises ValueError for invalid operation or division by zero.
+    """
+    if op not in ['+', '-', '*', '/']:
+        raise ValueError('Invalid operation')
+    try:
+        a = float(a)
+        b = float(b)
+    except ValueError:
+        raise ValueError('Inputs must be numbers')
+    if op == '+':
+        return a + b
+    elif op == '-':
+        return a - b
+    elif op == '*':
+        return a * b
+    elif op == '/':
+        if b == 0:
+            raise ValueError('Division by zero')
+        return a / b
+
+# Example usage and tests
+for op, a, b in [['+',2,3],['-',5,2],['*',4,6],['/',8,2],['/',9,0]]:
+    try:
+        result = calculator(op, a, b)
+        print(f'{a} {op} {b} = {result}')
+    except Exception as e:
+        print(f'{a} {op} {b} : Error -> {str(e)}')
